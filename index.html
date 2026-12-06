@@ -221,10 +221,15 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
 
       const text = document.createElementNS(NS, "text");
       const label = PRIZES[i].label || "";
-      let size = n <= 8 ? 30 : n <= 10 ? 26 : 22;
-      if (label.length > 11) size -= 3;
+      let size = n <= 8 ? 27 : n <= 10 ? 24 : 21;
+      if (label.length > 10) size -= 3;
+      const dist = R * 0.60;
       text.setAttribute("x", CX);
-      text.setAttribute("y", CY - R * 0.62);
+      text.setAttribute("y", CY - dist);
+      // الكلام اللي على شمال العجلة بيتقلب عشان يبقى مقروء
+      if (mid > 90 && mid < 270){
+        text.setAttribute("transform", "rotate(180 " + CX + " " + (CY - dist) + ")");
+      }
       text.setAttribute("text-anchor", "middle");
       text.setAttribute("font-family", '"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif');
       text.setAttribute("font-size", size);
