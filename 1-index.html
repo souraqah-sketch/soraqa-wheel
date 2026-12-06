@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عجلة حظ سُراقة</title>
+<meta name="theme-color" content="#013E37">
+<meta property="og:title" content="عجلة حظ سُراقة">
+<meta property="og:description" content="لف العجلة واكسب عرض من سُراقة للعطور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#013E37;
+    --green-deep:#022420;
+    --green-soft:#0B5A4E;
+    --gold:#E6B685;
+    --gold-deep:#C79A63;
+    --ivory:#F7F1E6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    background:radial-gradient(120% 80% at 50% 0%,#064B41 0%,var(--green) 45%,var(--green-deep) 100%);
+    color:var(--ivory);
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:22px 16px 40px;
+    overflow-x:hidden;
+  }
+  header{text-align:center;margin-bottom:14px}
+  .brand{
+    font-size:44px;font-weight:700;letter-spacing:1px;line-height:1.1;
+    background:linear-gradient(180deg,#F6DDB8 0%,var(--gold) 45%,var(--gold-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:0;
+  }
+  .subtitle{
+    margin:6px 0 0;font-size:15px;font-weight:600;color:var(--gold);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .subtitle::before,.subtitle::after{
+    content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .subtitle::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .lead{margin:8px 0 0;font-size:13px;color:#CFE3DA;opacity:.85}
+
+  .stage{position:relative;width:min(92vw,420px);aspect-ratio:1;margin:18px auto 6px}
+  .pointer{
+    position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+    width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;
+    border-top:26px solid var(--gold);z-index:4;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));
+  }
+  svg#wheel{
+    display:block;width:100%;height:100%;
+    filter:drop-shadow(0 12px 26px rgba(0,0,0,.45));
+    transition:transform 4.6s cubic-bezier(.16,.88,.2,1);
+    will-change:transform;
+  }
+  .spin{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:31%;aspect-ratio:1;border-radius:50%;
+    border:4px solid var(--green);
+    background:linear-gradient(180deg,#F6DDB8 0%,var(--gold) 55%,var(--gold-deep) 100%);
+    color:var(--green);font-family:inherit;font-weight:700;font-size:clamp(14px,4.4vw,19px);
+    line-height:1.15;cursor:pointer;z-index:5;
+    box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.12);
+    transition:transform .12s ease, filter .2s ease;
+    padding:0;
+  }
+  .spin:active{transform:translate(-50%,-50%) scale(.95)}
+  .spin:disabled{cursor:default;filter:saturate(.75) brightness(.92)}
+
+  .result{
+    width:min(92vw,420px);margin:18px auto 0;
+    background:rgba(2,36,32,.72);
+    border:1px solid rgba(230,182,133,.45);
+    border-radius:20px;padding:20px 18px 18px;text-align:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);
+    animation:rise .45s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .kicker{margin:0;font-size:15px;font-weight:600;color:var(--gold)}
+  .prize{
+    margin:10px 0 6px;font-size:clamp(26px,8vw,34px);font-weight:700;line-height:1.25;
+    background:linear-gradient(180deg,#FFF6E7 0%,var(--gold) 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .note{margin:0 0 16px;font-size:13px;color:#D8E7E0;opacity:.9}
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;
+    font-family:inherit;font-weight:700;font-size:16px;text-decoration:none;
+    cursor:pointer;
+  }
+  .btn-wa{background:#25D366;color:#04352A;margin-bottom:10px}
+  .btn-again{
+    background:transparent;color:var(--gold);border:1px solid rgba(230,182,133,.55);
+  }
+  footer{margin-top:26px;font-size:12px;color:#9FBDB2;text-align:center;line-height:1.7}
+  footer a{color:var(--gold);text-decoration:none}
+  @media (prefers-reduced-motion:reduce){svg#wheel{transition-duration:1.2s}.result{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ✏️  عدّل الجوايز من هنا فقط  —  PRIZES
+     كل سطر = خانة واحدة على العجلة.
+     label  : اسم الجايـزة اللي يظهر على العجلة وفي النتيجة
+     weight : احتمال ظهورها (1 = عادي، 0.5 = نص الاحتمال، 2 = ضعف)
+     cta:false معناه مفيش زرار واتساب (زي "حظ أوفر")
+     عدد الخانات = عدد سطور القائمة (8 الافتراضي)
+     ============================================================ -->
+<script>
+const PRIZES = [
+  { label: "خصم ١٠٪",        weight: 1 },
+  { label: "شحن مجاني",      weight: 1 },
+  { label: "عينة ٥ مل",      weight: 1 },
+  { label: "خصم ١٥٪",        weight: 1 },
+  { label: "زجاجة مجانية",   weight: 1 },
+  { label: "حظ أوفر",        weight: 1, cta: false },
+  { label: "خصم ٢٠٪",        weight: 1 },
+  { label: "خصم ٢٥٪",        weight: 1 }
+];
+const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة دولية
+</script>
+<!-- ==================== نهاية قائمة الجوايز ==================== -->
+
+<header>
+  <h1 class="brand">سُراقة</h1>
+  <p class="subtitle">عجلة الحظ</p>
+  <p class="lead">لف العجلة واكسب عرض من سُراقة</p>
+</header>
+
+<div class="stage">
+  <div class="pointer" aria-hidden="true"></div>
+  <svg id="wheel" viewBox="0 0 640 640" role="img" aria-label="عجلة جوائز سُراقة"></svg>
+  <button id="spinBtn" class="spin" type="button">لف العجلة</button>
+</div>
+
+<section id="result" class="result" hidden aria-live="polite">
+  <p class="kicker" id="kicker"></p>
+  <p class="prize" id="prizeText"></p>
+  <p class="note" id="note"></p>
+  <a id="waBtn" class="btn btn-wa" href="#" rel="noopener">اطلب على واتساب</a>
+  <button id="againBtn" class="btn btn-again" type="button">لف تاني</button>
+</section>
+
+<footer>
+  سُراقة للعطور · <a href="https://wa.me/201016118242" rel="noopener">واتساب</a><br>
+  عرض واحد لكل عميل · بدون تسجيل ولا بيانات
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("wheel");
+  const spinBtn = document.getElementById("spinBtn");
+  const resultBox = document.getElementById("result");
+  const kickerEl = document.getElementById("kicker");
+  const prizeEl = document.getElementById("prizeText");
+  const noteEl = document.getElementById("note");
+  const waBtn = document.getElementById("waBtn");
+  const againBtn = document.getElementById("againBtn");
+
+  const CX = 320, CY = 320, R = 300;
+  const n = PRIZES.length;
+  const seg = 360 / n;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DURATION = reduce ? 1200 : 4600;
+
+  let rotation = 0;
+  let spinning = false;
+
+  function polar(angleDeg, radius){
+    const a = (angleDeg - 90) * Math.PI / 180;
+    return [CX + radius * Math.cos(a), CY + radius * Math.sin(a)];
+  }
+
+  function buildWheel(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    const defs = document.createElementNS(NS, "defs");
+    defs.innerHTML =
+      '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#F6DDB8"/>' +
+        '<stop offset="55%" stop-color="#E6B685"/>' +
+        '<stop offset="100%" stop-color="#C79A63"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="glow" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="70%" stop-color="rgba(0,0,0,0)"/>' +
+        '<stop offset="100%" stop-color="rgba(0,0,0,0.28)"/>' +
+      '</radialGradient>';
+    svg.appendChild(defs);
+
+    for (let i = 0; i < n; i++){
+      const a0 = i * seg, a1 = (i + 1) * seg;
+      const [x0, y0] = polar(a0, R);
+      const [x1, y1] = polar(a1, R);
+      const large = seg > 180 ? 1 : 0;
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d",
+        "M" + CX + "," + CY +
+        " L" + x0.toFixed(2) + "," + y0.toFixed(2) +
+        " A" + R + "," + R + " 0 " + large + " 1 " + x1.toFixed(2) + "," + y1.toFixed(2) +
+        " Z");
+      path.setAttribute("fill", i % 2 === 0 ? "url(#gold)" : "#0B5A4E");
+      path.setAttribute("stroke", "rgba(1,62,55,0.55)");
+      path.setAttribute("stroke-width", "2");
+      svg.appendChild(path);
+
+      // label
+      const mid = a0 + seg / 2;
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("transform", "rotate(" + mid + " " + CX + " " + CY + ")");
+
+      const text = document.createElementNS(NS, "text");
+      const label = PRIZES[i].label || "";
+      let size = n <= 8 ? 30 : n <= 10 ? 26 : 22;
+      if (label.length > 11) size -= 3;
+      text.setAttribute("x", CX);
+      text.setAttribute("y", CY - R * 0.62);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("font-family", '"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif');
+      text.setAttribute("font-size", size);
+      text.setAttribute("font-weight", "700");
+      text.setAttribute("fill", i % 2 === 0 ? "#013E37" : "#F3E3C3");
+      text.textContent = label;
+      g.appendChild(text);
+      svg.appendChild(g);
+    }
+
+    // rim
+    const rim = document.createElementNS(NS, "circle");
+    rim.setAttribute("cx", CX); rim.setAttribute("cy", CY); rim.setAttribute("r", R);
+    rim.setAttribute("fill", "none");
+    rim.setAttribute("stroke", "#E6B685");
+    rim.setAttribute("stroke-width", "10");
+    svg.appendChild(rim);
+
+    const inner = document.createElementNS(NS, "circle");
+    inner.setAttribute("cx", CX); inner.setAttribute("cy", CY); inner.setAttribute("r", "64");
+    inner.setAttribute("fill", "#013E37");
+    inner.setAttribute("stroke", "#E6B685");
+    inner.setAttribute("stroke-width", "4");
+    svg.appendChild(inner);
+  }
+
+  function pickIndex(){
+    const weights = PRIZES.map(function(p){ return (typeof p.weight === "number" && p.weight > 0) ? p.weight : 1; });
+    const total = weights.reduce(function(a, b){ return a + b; }, 0);
+    let roll = Math.random() * total;
+    for (let i = 0; i < weights.length; i++){
+      roll -= weights[i];
+      if (roll <= 0) return i;
+    }
+    return weights.length - 1;
+  }
+
+  function waMessage(label){
+    return "أهلاً سُراقة 👋\nلعبت عجلة الحظ وطلعتلي: " + label + "\nعايز أستفيد بالعرض 🙏";
+  }
+
+  function showResult(index){
+    const prize = PRIZES[index];
+    const label = prize.label;
+    const isWin = prize.cta !== false;
+
+    kickerEl.textContent = isWin ? "مبروك يا نجم 🎉" : "قربت أوي 💚";
+    prizeEl.textContent = label;
+    noteEl.textContent = isWin
+      ? "ابعتلنا على واتساب واذكر العرض اللي طلعلك، وهنظبطلك الطلب."
+      : "جرّب تاني، العجلة مبتحبش تستخسر فيك.";
+
+    if (isWin){
+      waBtn.hidden = false;
+      waBtn.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waMessage(label));
+    } else {
+      waBtn.hidden = true;
+    }
+
+    resultBox.hidden = false;
+    resultBox.style.animation = "none";
+    void resultBox.offsetWidth;
+    resultBox.style.animation = "";
+    resultBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
+
+  function spin(){
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = "بتلف…";
+    resultBox.hidden = true;
+
+    const index = pickIndex();
+    const mid = index * seg + seg / 2;                 // centre of the winning slice, clockwise from top
+    const jitter = (Math.random() - 0.5) * (seg * 0.6); // land near the middle, not dead centre
+    const targetMod = (360 - mid + jitter + 720) % 360;
+    const currentMod = ((rotation % 360) + 360) % 360;
+    const delta = ((targetMod - currentMod) + 360) % 360 + 360 * 5;
+
+    rotation += delta;
+    svg.style.transitionDuration = DURATION + "ms";
+    svg.style.transform = "rotate(" + rotation + "deg)";
+
+    window.setTimeout(function(){
+      spinning = false;
+      spinBtn.disabled = false;
+      spinBtn.textContent = "لف العجلة";
+      showResult(index);
+    }, DURATION + 120);
+  }
+
+  spinBtn.addEventListener("click", spin);
+  againBtn.addEventListener("click", function(){
+    resultBox.hidden = true;
+    spin();
+  });
+
+  buildWheel();
+})();
+</script>
+</body>
+</html>
