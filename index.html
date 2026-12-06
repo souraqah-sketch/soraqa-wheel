@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عجلة حظ سُراقة</title>
+<title>سُراقة · عجلة الحظ وسحب الفائز</title>
 <meta name="theme-color" content="#013E37">
-<meta property="og:title" content="عجلة حظ سُراقة">
-<meta property="og:description" content="لف العجلة واكسب عرض من سُراقة للعطور.">
+<meta property="og:title" content="سُراقة · عجلة الحظ وسحب الفائز">
+<meta property="og:description" content="لف العجلة واكسب عرض من سُراقة، أو اسحب فائز المسابقة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
     padding:22px 16px 40px;
     overflow-x:hidden;
   }
-  header{text-align:center;margin-bottom:14px}
+  header{text-align:center;margin-bottom:10px}
   .brand{
     font-size:44px;font-weight:700;letter-spacing:1px;line-height:1.1;
     background:linear-gradient(180deg,#F6DDB8 0%,var(--gold) 45%,var(--gold-deep) 100%);
@@ -46,6 +46,22 @@
   }
   .subtitle::after{background:linear-gradient(90deg,var(--gold),transparent)}
   .lead{margin:8px 0 0;font-size:13px;color:#CFE3DA;opacity:.85}
+
+  /* التابات */
+  .tabs{
+    display:flex;gap:6px;width:min(92vw,420px);margin:16px 0 4px;
+    background:rgba(2,36,32,.6);border:1px solid rgba(230,182,133,.35);
+    padding:5px;border-radius:999px;
+  }
+  .tabs button{
+    flex:1;border:0;background:transparent;color:#CFE3DA;font-family:inherit;
+    font-weight:700;font-size:15px;padding:11px 6px;border-radius:999px;cursor:pointer;
+    transition:background .2s ease,color .2s ease;
+  }
+  .tabs button.active{
+    background:linear-gradient(180deg,#F6DDB8,var(--gold));color:var(--green);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
 
   .stage{position:relative;width:min(92vw,420px);aspect-ratio:1;margin:18px auto 6px}
   .pointer{
@@ -96,12 +112,69 @@
     cursor:pointer;
   }
   .btn-wa{background:#25D366;color:#04352A;margin-bottom:10px}
-  .btn-again{
-    background:transparent;color:var(--gold);border:1px solid rgba(230,182,133,.55);
+  .btn-again{background:transparent;color:var(--gold);border:1px solid rgba(230,182,133,.55)}
+  .btn-gold{background:linear-gradient(180deg,#F6DDB8,var(--gold));color:var(--green);margin-bottom:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* سحب الفائز */
+  .draw-card{
+    width:min(92vw,420px);margin:18px auto 0;
+    background:rgba(2,36,32,.6);border:1px solid rgba(230,182,133,.4);
+    border-radius:20px;padding:18px 16px;box-shadow:0 10px 26px rgba(0,0,0,.3);
   }
+  .hint{margin:0 0 10px;font-size:13px;line-height:1.7;color:#CFE3DA;opacity:.9}
+  textarea#namesInput{
+    width:100%;min-height:130px;resize:vertical;
+    border-radius:14px;border:1px solid rgba(230,182,133,.4);
+    background:rgba(1,40,35,.75);color:var(--ivory);
+    font-family:inherit;font-size:15px;line-height:1.8;padding:12px;
+    outline:none;
+  }
+  textarea#namesInput:focus{border-color:var(--gold)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0}
+  .count{font-size:13px;color:#CFE3DA;font-weight:600}
+  .linkbtn{
+    background:transparent;border:0;color:var(--gold);font-family:inherit;
+    font-size:13px;font-weight:600;cursor:pointer;padding:6px 4px;text-decoration:underline;
+  }
+  .display{
+    min-height:112px;display:flex;align-items:center;justify-content:center;
+    text-align:center;margin:14px 0 0;padding:14px 12px;
+    border:1px solid rgba(230,182,133,.35);border-radius:16px;
+    background:rgba(1,40,35,.7);
+    font-weight:700;font-size:clamp(19px,5.6vw,25px);line-height:1.4;color:#E8D9BE;
+    overflow-wrap:anywhere;
+  }
+  .display.won{
+    font-size:clamp(27px,9.5vw,42px);
+    background:linear-gradient(180deg,#FFF6E7 0%,var(--gold) 75%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    border-color:rgba(230,182,133,.75);
+    animation:pop .5s ease both;
+  }
+  @keyframes pop{0%{transform:scale(.86);opacity:.4}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .winner-label{
+    margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--gold);
+    letter-spacing:1px;min-height:18px;
+  }
+  .draw-note{margin:12px 0 0;font-size:12px;line-height:1.7;color:#B9D2C8;opacity:.85}
+  .winners{margin:14px 0 0;padding:0;list-style:none}
+  .winners li{
+    display:flex;gap:10px;align-items:center;
+    padding:8px 10px;border-radius:10px;margin-bottom:6px;
+    background:rgba(1,40,35,.7);border:1px solid rgba(230,182,133,.2);
+    font-size:14px;overflow-wrap:anywhere;
+  }
+  .winners .num{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(180deg,#F6DDB8,var(--gold));color:var(--green);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .panel[hidden]{display:none}
+
   footer{margin-top:26px;font-size:12px;color:#9FBDB2;text-align:center;line-height:1.7}
   footer a{color:var(--gold);text-decoration:none}
-  @media (prefers-reduced-motion:reduce){svg#wheel{transition-duration:1.2s}.result{animation:none}}
+  @media (prefers-reduced-motion:reduce){svg#wheel{transition-duration:1.2s}.result{animation:none}.display.won{animation:none}}
 </style>
 </head>
 <body>
@@ -132,22 +205,61 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
 <header>
   <h1 class="brand">سُراقة</h1>
   <p class="subtitle">عجلة الحظ</p>
-  <p class="lead">لف العجلة واكسب عرض من سُراقة</p>
+  <p class="lead">لف العجلة واكسب عرض، أو اسحب فائز المسابقة</p>
 </header>
 
-<div class="stage">
-  <div class="pointer" aria-hidden="true"></div>
-  <svg id="wheel" viewBox="0 0 640 640" role="img" aria-label="عجلة جوائز سُراقة"></svg>
-  <button id="spinBtn" class="spin" type="button">لف العجلة</button>
-</div>
+<nav class="tabs" role="tablist" aria-label="اختيار الوضع">
+  <button id="tabWheel" class="active" role="tab" aria-selected="true" type="button">عجلة الجوايز</button>
+  <button id="tabDraw" role="tab" aria-selected="false" type="button">سحب فائز</button>
+</nav>
 
-<section id="result" class="result" hidden aria-live="polite">
-  <p class="kicker" id="kicker"></p>
-  <p class="prize" id="prizeText"></p>
-  <p class="note" id="note"></p>
-  <a id="waBtn" class="btn btn-wa" href="#" rel="noopener">اطلب على واتساب</a>
-  <button id="againBtn" class="btn btn-again" type="button">لف تاني</button>
+<main style="display:contents">
+
+<!-- ============ وضع ١: عجلة الجوايز ============ -->
+<section id="panelWheel" class="panel">
+  <div class="stage">
+    <div class="pointer" aria-hidden="true"></div>
+    <svg id="wheel" viewBox="0 0 640 640" role="img" aria-label="عجلة جوائز سُراقة"></svg>
+    <button id="spinBtn" class="spin" type="button">لف العجلة</button>
+  </div>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <p class="kicker" id="kicker"></p>
+    <p class="prize" id="prizeText"></p>
+    <p class="note" id="note"></p>
+    <a id="waBtn" class="btn btn-wa" href="#" rel="noopener">اطلب على واتساب</a>
+    <button id="againBtn" class="btn btn-again" type="button">لف تاني</button>
+  </section>
 </section>
+
+<!-- ============ وضع ٢: سحب فائز ============ -->
+<section id="panelDraw" class="panel" hidden>
+  <div class="draw-card">
+    <p class="hint">الصق أسماء المشتركين هنا — كل اسم في سطر، أو مفصولين بفاصلة. هيتشال الفراغات والأسماء المكررة لوحدهم.</p>
+    <textarea id="namesInput" spellcheck="false" placeholder="مثال:
+محمد أحمد
+سارة علي
+يوسف
+فاطمة"></textarea>
+
+    <div class="row">
+      <span class="count" id="nameCount">لسه مفيش أسماء</span>
+      <button class="linkbtn" id="clearNames" type="button">مسح الأسماء</button>
+    </div>
+
+    <div class="display" id="drawStage">الصق الأسماء فوق، وبعدين دوس "اسحب الفائز"</div>
+    <p class="winner-label" id="winnerLabel"></p>
+
+    <button id="drawBtn" class="btn btn-gold" type="button" disabled style="margin-top:14px">اسحب الفائز</button>
+
+    <p class="draw-note">السحب عشوائي بالكامل (مولّد أرقام عشوائية آمن في المتصفح) — كل اسم له نفس الفرصة، والاسم اللي بيفوز مش بيتكرر في سحب تاني.</p>
+
+    <ul class="winners" id="winnersLog" hidden></ul>
+    <button class="btn btn-again" id="resetDraw" type="button" hidden style="margin-top:6px">ابدأ سحب جديد</button>
+  </div>
+</section>
+
+</main>
 
 <footer>
   سُراقة للعطور · <a href="https://wa.me/201016118242" rel="noopener">واتساب</a><br>
@@ -157,73 +269,103 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
 <script>
 (function(){
   "use strict";
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.getElementById("wheel");
-  const spinBtn = document.getElementById("spinBtn");
-  const resultBox = document.getElementById("result");
-  const kickerEl = document.getElementById("kicker");
-  const prizeEl = document.getElementById("prizeText");
-  const noteEl = document.getElementById("note");
-  const waBtn = document.getElementById("waBtn");
-  const againBtn = document.getElementById("againBtn");
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const CX = 320, CY = 320, R = 300;
-  const n = PRIZES.length;
-  const seg = 360 / n;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DURATION = reduce ? 1200 : 4600;
+  /* ---------- أرقام عربية ---------- */
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
 
-  let rotation = 0;
-  let spinning = false;
+  /* ---------- عشوائي آمن ومتساوي ---------- */
+  function randInt(n){
+    if (n <= 1) return 0;
+    var limit = Math.floor(4294967296 / n) * n;
+    var buf = new Uint32Array(1);
+    var x;
+    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+    return x % n;
+  }
+
+  /* ==================== التابات ==================== */
+  var tabWheel = document.getElementById("tabWheel");
+  var tabDraw = document.getElementById("tabDraw");
+  var panelWheel = document.getElementById("panelWheel");
+  var panelDraw = document.getElementById("panelDraw");
+
+  function setMode(mode){
+    var wheel = mode === "wheel";
+    panelWheel.hidden = !wheel;
+    panelDraw.hidden = wheel;
+    tabWheel.classList.toggle("active", wheel);
+    tabDraw.classList.toggle("active", !wheel);
+    tabWheel.setAttribute("aria-selected", wheel ? "true" : "false");
+    tabDraw.setAttribute("aria-selected", wheel ? "false" : "true");
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
+  tabWheel.addEventListener("click", function(){ setMode("wheel"); });
+  tabDraw.addEventListener("click", function(){ setMode("draw"); });
+
+  /* ==================== عجلة الجوايز ==================== */
+  var svg = document.getElementById("wheel");
+  var spinBtn = document.getElementById("spinBtn");
+  var resultBox = document.getElementById("result");
+  var kickerEl = document.getElementById("kicker");
+  var prizeEl = document.getElementById("prizeText");
+  var noteEl = document.getElementById("note");
+  var waBtn = document.getElementById("waBtn");
+  var againBtn = document.getElementById("againBtn");
+
+  var CX = 320, CY = 320, R = 300;
+  var n = PRIZES.length;
+  var seg = 360 / n;
+  var DURATION = reduce ? 1200 : 4600;
+
+  var rotation = 0;
+  var spinning = false;
 
   function polar(angleDeg, radius){
-    const a = (angleDeg - 90) * Math.PI / 180;
+    var a = (angleDeg - 90) * Math.PI / 180;
     return [CX + radius * Math.cos(a), CY + radius * Math.sin(a)];
   }
 
   function buildWheel(){
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const defs = document.createElementNS(NS, "defs");
+    var defs = document.createElementNS(NS, "defs");
     defs.innerHTML =
       '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0%" stop-color="#F6DDB8"/>' +
         '<stop offset="55%" stop-color="#E6B685"/>' +
         '<stop offset="100%" stop-color="#C79A63"/>' +
-      '</linearGradient>' +
-      '<radialGradient id="glow" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="70%" stop-color="rgba(0,0,0,0)"/>' +
-        '<stop offset="100%" stop-color="rgba(0,0,0,0.28)"/>' +
-      '</radialGradient>';
+      '</linearGradient>';
     svg.appendChild(defs);
 
-    for (let i = 0; i < n; i++){
-      const a0 = i * seg, a1 = (i + 1) * seg;
-      const [x0, y0] = polar(a0, R);
-      const [x1, y1] = polar(a1, R);
-      const large = seg > 180 ? 1 : 0;
+    for (var i = 0; i < n; i++){
+      var a0 = i * seg, a1 = (i + 1) * seg;
+      var p0 = polar(a0, R), p1 = polar(a1, R);
+      var large = seg > 180 ? 1 : 0;
 
-      const path = document.createElementNS(NS, "path");
+      var path = document.createElementNS(NS, "path");
       path.setAttribute("d",
         "M" + CX + "," + CY +
-        " L" + x0.toFixed(2) + "," + y0.toFixed(2) +
-        " A" + R + "," + R + " 0 " + large + " 1 " + x1.toFixed(2) + "," + y1.toFixed(2) +
+        " L" + p0[0].toFixed(2) + "," + p0[1].toFixed(2) +
+        " A" + R + "," + R + " 0 " + large + " 1 " + p1[0].toFixed(2) + "," + p1[1].toFixed(2) +
         " Z");
       path.setAttribute("fill", i % 2 === 0 ? "url(#gold)" : "#0B5A4E");
       path.setAttribute("stroke", "rgba(1,62,55,0.55)");
       path.setAttribute("stroke-width", "2");
       svg.appendChild(path);
 
-      // label
-      const mid = a0 + seg / 2;
-      const g = document.createElementNS(NS, "g");
+      var mid = a0 + seg / 2;
+      var g = document.createElementNS(NS, "g");
       g.setAttribute("transform", "rotate(" + mid + " " + CX + " " + CY + ")");
 
-      const text = document.createElementNS(NS, "text");
-      const label = PRIZES[i].label || "";
-      let size = n <= 8 ? 27 : n <= 10 ? 24 : 21;
+      var text = document.createElementNS(NS, "text");
+      var label = PRIZES[i].label || "";
+      var size = n <= 8 ? 27 : n <= 10 ? 24 : 21;
       if (label.length > 10) size -= 3;
-      const dist = R * 0.60;
+      var dist = R * 0.60;
       text.setAttribute("x", CX);
       text.setAttribute("y", CY - dist);
       // الكلام اللي على شمال العجلة بيتقلب عشان يبقى مقروء
@@ -240,15 +382,14 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
       svg.appendChild(g);
     }
 
-    // rim
-    const rim = document.createElementNS(NS, "circle");
+    var rim = document.createElementNS(NS, "circle");
     rim.setAttribute("cx", CX); rim.setAttribute("cy", CY); rim.setAttribute("r", R);
     rim.setAttribute("fill", "none");
     rim.setAttribute("stroke", "#E6B685");
     rim.setAttribute("stroke-width", "10");
     svg.appendChild(rim);
 
-    const inner = document.createElementNS(NS, "circle");
+    var inner = document.createElementNS(NS, "circle");
     inner.setAttribute("cx", CX); inner.setAttribute("cy", CY); inner.setAttribute("r", "64");
     inner.setAttribute("fill", "#013E37");
     inner.setAttribute("stroke", "#E6B685");
@@ -257,10 +398,12 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
   }
 
   function pickIndex(){
-    const weights = PRIZES.map(function(p){ return (typeof p.weight === "number" && p.weight > 0) ? p.weight : 1; });
-    const total = weights.reduce(function(a, b){ return a + b; }, 0);
-    let roll = Math.random() * total;
-    for (let i = 0; i < weights.length; i++){
+    var weights = PRIZES.map(function(p){
+      return (typeof p.weight === "number" && p.weight > 0) ? p.weight : 1;
+    });
+    var total = weights.reduce(function(a, b){ return a + b; }, 0);
+    var roll = Math.random() * total;
+    for (var i = 0; i < weights.length; i++){
       roll -= weights[i];
       if (roll <= 0) return i;
     }
@@ -272,9 +415,9 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
   }
 
   function showResult(index){
-    const prize = PRIZES[index];
-    const label = prize.label;
-    const isWin = prize.cta !== false;
+    var prize = PRIZES[index];
+    var label = prize.label;
+    var isWin = prize.cta !== false;
 
     kickerEl.textContent = isWin ? "مبروك يا نجم 🎉" : "قربت أوي 💚";
     prizeEl.textContent = label;
@@ -303,12 +446,12 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
     spinBtn.textContent = "بتلف…";
     resultBox.hidden = true;
 
-    const index = pickIndex();
-    const mid = index * seg + seg / 2;                 // centre of the winning slice, clockwise from top
-    const jitter = (Math.random() - 0.5) * (seg * 0.6); // land near the middle, not dead centre
-    const targetMod = (360 - mid + jitter + 720) % 360;
-    const currentMod = ((rotation % 360) + 360) % 360;
-    const delta = ((targetMod - currentMod) + 360) % 360 + 360 * 5;
+    var index = pickIndex();
+    var mid = index * seg + seg / 2;
+    var jitter = (Math.random() - 0.5) * (seg * 0.6);
+    var targetMod = (360 - mid + jitter + 720) % 360;
+    var currentMod = ((rotation % 360) + 360) % 360;
+    var delta = ((targetMod - currentMod) + 360) % 360 + 360 * 5;
 
     rotation += delta;
     svg.style.transitionDuration = DURATION + "ms";
@@ -328,7 +471,139 @@ const WHATSAPP_NUMBER = "201016118242";   // رقم البراند بصيغة د
     spin();
   });
 
+  /* ==================== سحب فائز ==================== */
+  var namesInput = document.getElementById("namesInput");
+  var nameCount = document.getElementById("nameCount");
+  var drawStage = document.getElementById("drawStage");
+  var winnerLabel = document.getElementById("winnerLabel");
+  var drawBtn = document.getElementById("drawBtn");
+  var clearNames = document.getElementById("clearNames");
+  var resetDraw = document.getElementById("resetDraw");
+  var winnersLog = document.getElementById("winnersLog");
+
+  var names = [];
+  var drawn = [];
+  var drawing = false;
+  var IDLE_TEXT = 'الصق الأسماء فوق، وبعدين دوس "اسحب الفائز"';
+
+  function parseNames(raw){
+    var parts = String(raw).split(/[\n,،;؛]+/);
+    var seen = Object.create(null);
+    var out = [];
+    for (var i = 0; i < parts.length; i++){
+      var name = parts[i].replace(/\s+/g, " ").trim();
+      if (!name) continue;
+      var key = name.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push(name);
+    }
+    return out;
+  }
+
+  function remaining(){
+    var out = [];
+    for (var i = 0; i < names.length; i++){
+      if (drawn.indexOf(names[i]) === -1) out.push(names[i]);
+    }
+    return out;
+  }
+
+  function renderLog(){
+    winnersLog.innerHTML = "";
+    if (!drawn.length){ winnersLog.hidden = true; resetDraw.hidden = true; return; }
+    for (var i = 0; i < drawn.length; i++){
+      var li = document.createElement("li");
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = ar(i + 1);
+      var txt = document.createElement("span");
+      txt.textContent = drawn[i];
+      li.appendChild(num);
+      li.appendChild(txt);
+      winnersLog.appendChild(li);
+    }
+    winnersLog.hidden = false;
+    resetDraw.hidden = false;
+  }
+
+  function refresh(){
+    names = parseNames(namesInput.value);
+    var rem = remaining().length;
+    if (!names.length){
+      nameCount.textContent = "لسه مفيش أسماء";
+    } else if (drawn.length){
+      nameCount.textContent = "الأسماء: " + ar(names.length) + " · باقي " + ar(rem);
+    } else {
+      nameCount.textContent = "الأسماء الصالحة: " + ar(names.length);
+    }
+    var enough = names.length >= 2 && rem >= 1 && !drawing;
+    drawBtn.disabled = !enough;
+    drawBtn.textContent = drawn.length ? "اسحب فائز تاني" : "اسحب الفائز";
+  }
+
+  function finishDraw(winner){
+    drawn.push(winner);
+    drawStage.textContent = winner;
+    drawStage.classList.add("won");
+    winnerLabel.textContent = "الفائز";
+    drawing = false;
+    renderLog();
+    refresh();
+    if (!reduce){
+      try { drawStage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+  }
+
+  function startDraw(){
+    if (drawing) return;
+    if (names.length < 2) return;
+    var pool = remaining();
+    if (!pool.length) return;
+
+    drawing = true;
+    drawBtn.disabled = true;
+    drawBtn.textContent = "بيسحب…";
+    drawStage.classList.remove("won");
+    winnerLabel.textContent = "";
+
+    var winner = pool[randInt(pool.length)];
+    var total = reduce ? 1200 : 4600;
+    var t0 = performance.now();
+
+    function step(){
+      var t = Math.min(1, (performance.now() - t0) / total);
+      if (t >= 1){ finishDraw(winner); return; }
+      drawStage.textContent = pool[randInt(pool.length)];
+      var delay = 45 + 330 * Math.pow(t, 3);
+      window.setTimeout(step, delay);
+    }
+    step();
+  }
+
+  namesInput.addEventListener("input", refresh);
+  drawBtn.addEventListener("click", startDraw);
+  clearNames.addEventListener("click", function(){
+    namesInput.value = "";
+    drawn = [];
+    drawStage.textContent = IDLE_TEXT;
+    drawStage.classList.remove("won");
+    winnerLabel.textContent = "";
+    renderLog();
+    refresh();
+  });
+  resetDraw.addEventListener("click", function(){
+    drawn = [];
+    drawStage.textContent = IDLE_TEXT;
+    drawStage.classList.remove("won");
+    winnerLabel.textContent = "";
+    renderLog();
+    refresh();
+  });
+
+  /* ==================== بدء التشغيل ==================== */
   buildWheel();
+  refresh();
 })();
 </script>
 </body>
